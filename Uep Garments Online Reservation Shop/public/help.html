@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - UEP Garments</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">UEP Garments</a>
+            <nav class="navbar-nav" id="navbar-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#categories" class="nav-link">Categories</a>
+                <a href="orders.html" class="nav-link auth-link" id="nav-orders" style="display: none;">My Orders</a>
+                <a href="help.html" class="nav-link active">Help</a>
+                <a href="login.html" class="nav-link auth-link" id="nav-login">Login</a>
+                <a href="#" class="nav-link auth-link" id="nav-logout" style="display: none;">Logout</a>
+            </nav>
+            <button class="navbar-toggler" id="navbar-toggler"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="container section">
+            <h2>Help & Support</h2>
+            
+            <div class="help-content">
+                <div class="faq-section">
+                    <h3>Frequently Asked Questions (FAQ)</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">How do I reserve a garment?</button>
+                        <div class="faq-answer">
+                            <p>Simply browse our garments, click "Reserve Now" on an item, fill in your details (name, student ID, size, quantity) in the modal, and click "Confirm Reservation." You must be logged in to reserve.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">How do I pay for my order?</button>
+                        <div class="faq-answer">
+                            <p>Payment is made in person. You will pay at the UEP Garments Counter when you pick up your reserved items.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">How do I check my order status?</button>
+                        <div class="faq-answer">
+                            <p>Log in to your account and go to the "My Orders" page. You will see all your reservations and their current status (Pending, Approved, Completed).</p>
+                        </div>
+                    </div>
+
+                     <div class="faq-item">
+                        <button class="faq-question">Can I cancel my reservation?</button>
+                        <div class="faq-answer">
+                            <p>Yes, you can cancel a reservation from the "My Orders" page as long as its status is still "Pending." Once it is "Approved" by the admin, you can no longer cancel it online.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-section">
+                    <h3>Contact Us</h3>
+                    <p>Have more questions? Send us a message.</p>
+                    <form id="contact-form" class="auth-form">
+                        <div id="contact-success" class="success-message"></div>
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 UEP Garments Online Reservation Shop. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

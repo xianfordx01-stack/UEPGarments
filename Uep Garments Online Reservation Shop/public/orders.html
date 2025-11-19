@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - UEP Garments</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">UEP Garments</a>
+            <nav class="navbar-nav" id="navbar-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#categories" class="nav-link">Categories</a>
+                <a href="orders.html" class="nav-link active auth-link" id="nav-orders">My Orders</a>
+                <a href="help.html" class="nav-link">Help</a>
+                <a href="login.html" class="nav-link auth-link" id="nav-login" style="display: none;">Login</a>
+                <a href="#" class="nav-link auth-link" id="nav-logout">Logout</a>
+            </nav>
+            <button class="navbar-toggler" id="navbar-toggler"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="container section">
+            <h2>My Reservations</h2>
+            <p>Track the status of your reservations. Updates happen in real-time.</p>
+            <div id="orders-list" class="orders-list">
+                <div class="loader"></div>
+                </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 UEP Garments Online Reservation Shop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="summary-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Reservation Summary</h2>
+            <div id="summary-body">
+                <p>Your reservation is confirmed! Please pick up your items at the UEP Garments Counter.</p>
+                <p><strong>Payment Instructions:</strong> Pay at the UEP Garments Counter upon pickup.</p>
+                <hr>
+                <div id="summary-items"></div>
+                <h3 id="summary-total"></h3>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/orders.js"></script>
+
+</body>
+</html>

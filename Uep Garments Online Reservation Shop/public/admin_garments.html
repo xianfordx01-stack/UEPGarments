@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Garments - Admin</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+
+<body class="admin-body">
+  <!-- Authentication Guard -->
+  <div id="admin-auth-guard">
+    <div class="loader-full-page"></div>
+  </div>
+
+  <!-- Admin Layout -->
+  <div class="admin-layout" id="admin-layout" style="display: none;">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <h3>UEP Admin</h3>
+      </div>
+      <nav class="admin-nav">
+        <a href="admin.html" class="admin-nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="admin_garments.html" class="admin-nav-link active"><i class="fas fa-tshirt"></i> Manage Garments</a>
+        <a href="Admin_orders.html" class="admin-nav-link"><i class="fas fa-clipboard-list"></i> View Orders</a>
+        <a href="students.html" class="admin-nav-link"><i class="fas fa-users"></i> Students</a>
+        <a href="#" id="admin-logout" class="admin-nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <h2>Manage Garments</h2>
+        <button id="add-garment-btn" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add New Garment
+        </button>
+      </header>
+
+      <div class="admin-content">
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price (₱)</th>
+                <th>Stock</th>
+                <th>Sizes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="garments-table-body">
+              <tr><td colspan="7"><div class="loader"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Garment Modal -->
+  <div id="garment-modal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" id="close-garment-modal">&times;</span>
+      <h3 id="garment-modal-title">Add New Garment</h3>
+
+      <form id="garment-form" class="auth-form">
+        <input type="hidden" id="garment-id" />
+
+        <div class="form-group">
+          <label for="garment-name">Garment Name</label>
+          <input type="text" id="garment-name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="garment-desc">Description</label>
+          <textarea id="garment-desc" rows="3" placeholder="Enter garment details..."></textarea>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="garment-price">Price (PHP)</label>
+            <input type="number" id="garment-price" required />
+          </div>
+          <div class="form-group">
+            <label for="garment-stock">Stock</label>
+            <input type="number" id="garment-stock" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Available Sizes</label>
+          <div class="checkbox-group">
+            <input type="checkbox" id="size-s" value="S" /> <label for="size-s">S</label>
+            <input type="checkbox" id="size-m" value="M" /> <label for="size-m">M</label>
+            <input type="checkbox" id="size-l" value="L" /> <label for="size-l">L</label>
+            <input type="checkbox" id="size-xl" value="XL" /> <label for="size-xl">XL</label>
+            <input type="checkbox" id="size-xxl" value="XXL" /> <label for="size-xxl">XXL</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="garment-image">Garment Image</label>
+          <input type="file" id="garment-image" accept="image/*" />
+          <small>Leave blank if not changing the image when editing.</small>
+          <div id="image-preview-container" style="margin-top: 10px;">
+            <img id="image-preview" src="" alt="Image Preview" style="width: 100px; height: 100px; display: none;" />
+          </div>
+        </div>
+
+        <div id="upload-progress" class="upload-progress" style="display: none;">
+          <div class="progress-bar"></div>
+          <span class="progress-text">Uploading... 0%</span>
+        </div>
+
+        <button type="submit" class="btn btn-success" id="save-garment-btn">Save Garment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

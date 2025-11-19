@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Orders - Admin</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body class="admin-body">
+  <!-- Authentication Guard -->
+  <div id="admin-auth-guard">
+    <div class="loader-full-page"></div>
+  </div>
+
+  <!-- Admin Layout -->
+  <div class="admin-layout" id="admin-layout" style="display: none;">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <h3>UEP Admin</h3>
+      </div>
+      <nav class="admin-nav">
+        <a href="admin.html" class="admin-nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="admin_garments.html" class="admin-nav-link"><i class="fas fa-tshirt"></i> Manage Garments</a>
+        <a href="Admin_orders.html" class="admin-nav-link active"><i class="fas fa-clipboard-list"></i> View Orders</a>
+        <a href="students.html" class="admin-nav-link"><i class="fas fa-users"></i> Students</a>
+        <a href="#" id="admin-logout" class="admin-nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <h2>View All Orders</h2>
+        <div class="admin-filters">
+          <label for="filter-status">Filter by Status:</label>
+          <select id="filter-status" class="form-control">
+            <option value="All">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Completed">Completed</option>
+            <option value="Declined">Declined</option>
+          </select>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Student Name</th>
+                <th>Student ID</th>
+                <th>Garment</th>
+                <th>Size</th>
+                <th>Qty</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr><td colspan="9"><div class="loader"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
